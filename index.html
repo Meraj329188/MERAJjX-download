@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERAJX VPN | دانلود نسخه رسمی اندروید</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070b14;
+      --bg-main: #0b1020;
+      --bg-card: rgba(16, 24, 48, 0.72);
+      --border: rgba(0, 229, 255, 0.16);
+      --border-strong: rgba(0, 229, 255, 0.36);
+      --cyan: #00e5ff;
+      --blue: #2979ff;
+      --text-main: #f4f7fb;
+      --text-muted: #9aa7bd;
+      --success: #00e676;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 80% 12%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 18% 45%, rgba(41, 121, 255, 0.16), transparent 40%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-main) 45%, #060911 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 1.15rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.14), rgba(41, 121, 255, 0.18));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.22);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.22), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-shield {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 24px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #101933, #0b1224);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 229, 255, 0.22);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ffffff 15%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #050a14;
+      background: linear-gradient(135deg, var(--cyan), #4fa3ff);
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 229, 255, 0.48);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 26px;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .drive-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(41, 121, 255, 0.2));
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      position: relative;
+      background: rgba(12, 18, 36, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 22px 20px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #040914;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    /* Support */
+    .support-box {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.09), rgba(41, 121, 255, 0.12));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .support-box h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .support-box p {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 22px;
+      font-size: 0.96rem;
+    }
+
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 14px;
+      background: #229ed9;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 10px 24px rgba(34, 158, 217, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .tg-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .tg-handle {
+      direction: ltr;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 26px 0 36px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 48px 0 32px;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.6 7.4 21.1 12 22.5C16.6 21.1 20 16.6 20 11.5V5.5L12 2Z" stroke="#00E5FF" stroke-width="1.8" fill="rgba(0,229,255,0.12)"/>
+            <path d="M7.8 15.5V8.8L12 13L16.2 8.8V15.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span>MERAJX VPN</span>
+      </div>
+      <div class="badge">
+        <span class="dot"></span>
+        <span>نسخه ویژه خانواده و دوستان</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-content">
+        <div class="hero-shield" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00E5FF" />
+                <stop offset="1" stop-color="#2979FF" />
+              </linearGradient>
+            </defs>
+            <path d="M12 2L4 5.5V11.5C4 16.6 7.4 21.1 12 22.5C16.6 21.1 20 16.6 20 11.5V5.5L12 2Z" stroke="url(#shieldGrad)" stroke-width="1.8" fill="rgba(0,229,255,0.10)"/>
+            <path d="M7.6 15.6V8.6L12 13.1L16.4 8.6V15.6" stroke="url(#shieldGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1>اتصال امن، سریع و ساده با MERAJX VPN</h1>
+        <p class="subtitle">
+          آخرین نسخه اپلیکیشن اندروید (MERAJX-VPN.apk) را به‌صورت مستقیم از گوگل درایو دریافت کنید و با یک لمس به اینترنت آزاد و پایدار متصل شوید.
+        </p>
+
+        <div class="cta-group">
+          <a
+            class="btn-primary"
+            href="https://drive.google.com/file/d/1nMoUGY1xMu_a10Nlp4VviHujPJDXGp18/view?usp=drivesdk"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 17V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span>دانلود نسخه اندروید (APK)</span>
+          </a>
+
+          <a class="btn-secondary" href="#guide">
+            <span>راهنمای نصب</span>
+          </a>
+        </div>
+
+        <p class="drive-note">
+          نکته: گوگل درایو برای فایل‌های نصب اندروید (.apk) به‌طور معمول پیام اسکن ویروس نمایش می‌دهد؛ برای شروع دانلود کافی است روی گزینه <strong>Download anyway</strong> بزنید.
+        </p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>ویژگی‌های اپلیکیشن</h2>
+          <p>طراحی‌شده بر پایه ساختار واقعی و سبک MERAJX VPN</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>موتورهای قدرتمند اتصال</h3>
+            <p>پشتیبانی از موتورهای اتصال Warp و Psiphon برای عبور پایدار و پرسرعت در شرایط مختلف شبکه.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M3 12H21M12 3C14.5 5.8 15.8 8.9 15.8 12C15.8 15.1 14.5 18.2 12 21C9.5 18.2 8.2 15.1 8.2 12C8.2 8.9 9.5 5.8 12 3Z" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <h3>نقشه مسیر اتصال (Route Map)</h3>
+            <p>نمایش گرافیکی و شفاف مسیر اتصال از موقعیت شما تا سرور مقصد برای بررسی سریع وضعیت ارتباط.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M8 9H16M8 13H13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>رابط کاربری سبک و مدرن</h3>
+            <p>تم تاریک سایبری (Cyber UI) با تمرکز بر خوانایی بالا، مصرف باتری کم و دسترسی سریع به دکمه اتصال.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L4 5.5V11.5C4 16.6 7.4 21.1 12 22.5C16.6 21.1 20 16.6 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>پایدار برای استفاده روزمره</h3>
+            <p>مناسب برای استفاده خانواده و دوستان روی گوشی‌های اندروید با اتصال ساده و بدون نیاز به تنظیمات پیچیده.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="container">
+        <div class="section-title">
+          <h2>راهنمای نصب سریع روی اندروید</h2>
+          <p>در سه مرحله ساده برنامه را نصب و اجرا کنید</p>
+        </div>
+
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">۱</div>
+            <h3>دانلود فایل APK</h3>
+            <p>روی دکمه دانلود بالای صفحه بزنید تا صفحه گوگل درایو باز شود، سپس فایل <strong>MERAJX-VPN.apk</strong> را ذخیره کنید.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۲</div>
+            <h3>اجازه نصب برنامه</h3>
+            <p>فایل دانلودشده را باز کنید و اگر گوشی اجازه نصب از منابع ناشناس خواست، گزینه <strong>Allow</strong> را فعال کنید.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">۳</div>
+            <h3>اتصال با یک لمس</h3>
+            <p>برنامه را اجرا کنید، روش اتصال دلخواه را انتخاب نمایید و روی دکمه مرکزی اتصال بزنید.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="support-box">
+          <h2>پشتیبانی و دریافت کمک</h2>
+          <p>
+            اگر در دانلود، نصب یا اتصال با مشکلی روبه‌رو شدید، در تلگرام پیام بدهید تا در سریع‌ترین زمان راهنمایی شوید.
+          </p>
+          <a
+            class="tg-btn"
+            href="https://t.me/MEraj003200"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21.5 4.5L3 11.7C2.1 12.1 2.1 13.4 3 13.7L7.6 15.2L9.4 20.6C9.6 21.3 10.5 21.5 11 21L13.6 18.4L18.1 21.7C18.8 22.2 19.7 21.8 19.9 21L22.5 5.6C22.7 4.7 22.2 4.2 21.5 4.5Z" fill="currentColor"/>
+            </svg>
+            <span>پشتیبانی تلگرام</span>
+            <span class="tg-handle">@MEraj003200</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 MERAJX VPN — ساخته شده برای استفاده امن خانواده و دوستان
+    </div>
+  </footer>
+
+</body>
+</html>
